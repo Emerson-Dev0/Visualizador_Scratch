@@ -23,4 +23,4 @@ Os nomes dos arquivos precisam corresponder exatamente, incluindo espaços, acen
 - `HTML_2023/` a `HTML_2026/` e `HTMLS_2026/`: jogos exportados para HTML.
 - `pagina-jogos/`: páginas individuais de cada projeto.
 - `imagens/`: fotos e imagens da galeria.
-- `detalhe-projeto-modelo.html` e `estilo.css`: página principal e estilos.
+- `detalhe-projeto-modelo.html` e `assets/css/estilo.css`: página principal e estilos.

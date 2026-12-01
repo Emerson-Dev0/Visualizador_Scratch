@@ -25,9 +25,14 @@ document.querySelectorAll(".project-player-page").forEach((page) => {
     "2026-3": "../FTS_Turmas/2026/Turma-s%C3%A1bado-manh%C3%A3.png"
   };
   const classPhoto = turma ? classPhotos[`${year}-${turma}`] : null;
-  const photo = classPhoto ? document.createElement("img") : document.createElement("div");
+  const photo = classPhoto && year !== "2026" ? document.createElement("img") : document.createElement("div");
   photo.className = "project-group-photo";
-  if (classPhoto) {
+  if (year === "2026") {
+    photo.classList.add("project-group-photo-coming");
+    photo.setAttribute("role", "img");
+    photo.setAttribute("aria-label", "Turma 2026 em construção");
+    photo.innerHTML = '<span class="coming-kicker">UMA NOVA TURMA</span><span class="construction-blocks" aria-hidden="true"><span class="block-row"><i class="build-block block-yellow"></i><i class="build-block block-blue"></i></span><span class="block-row"><i class="build-block block-orange"></i><i class="build-block block-purple"></i><i class="build-block block-yellow"></i></span><span class="block-row"><i class="build-block block-blue"></i><i class="build-block block-orange"></i></span></span><span class="coming-caption">EM CONSTRU&Ccedil;&Atilde;O</span>';
+  } else if (classPhoto) {
     photo.src = classPhoto;
     photo.alt = `Foto da turma T${turma} de ${year}`;
     photo.loading = "lazy";

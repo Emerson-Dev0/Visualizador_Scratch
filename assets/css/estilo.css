@@ -763,6 +763,119 @@
             .project-authors:has(> .project-author-card:nth-child(n+4)) { grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); }
         }
 
+        .year-card-coming {
+            position: relative;
+            overflow: hidden;
+            border-color: rgba(91, 205, 238, 0.62);
+            background: linear-gradient(150deg, #075080, #06446d 58%, #073957);
+            box-shadow: 0 10px 28px rgba(7, 22, 47, 0.3);
+        }
+
+        .year-card-coming:hover {
+            border-color: #72ddf5;
+            background: linear-gradient(150deg, #09608f, #07517d 58%, #084667);
+            box-shadow: 0 14px 30px rgba(14, 165, 233, 0.22);
+        }
+
+        .year-card-coming .year-number {
+            color: #e4f8ff;
+        }
+
+        .year-card-coming .year-description {
+            color: #c8efff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+
+        .year-art-coming {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            gap: 8px;
+            border: 1px solid rgba(165, 230, 250, 0.38);
+            border-radius: 10px;
+            background: linear-gradient(160deg, #0b6393, #08476f 58%, #073858);
+        }
+
+        .year-art-coming::before {
+            position: absolute;
+            z-index: -1;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            content: "";
+            background: rgba(255, 210, 83, 0.22);
+        }
+
+        .project-player-page:has(.project-player-header .back-link[href*="ano-2026"]) .project-group-photo-coming {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid rgba(165, 230, 250, 0.38);
+            background: linear-gradient(160deg, #0b6393, #08476f 58%, #073858);
+            isolation: isolate;
+        }
+
+        .project-player-page:has(.project-player-header .back-link[href*="ano-2026"]) .project-group-photo-coming::before {
+            position: absolute;
+            z-index: -1;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 210, 83, 0.22);
+            content: "";
+        }
+
+        .coming-kicker,
+        .coming-caption {
+            z-index: 1;
+            color: #d9f5ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .construction-blocks {
+            z-index: 1;
+            display: flex;
+            min-height: 132px;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 4px;
+            padding-bottom: 4px;
+        }
+
+        .block-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .build-block {
+            width: 42px;
+            height: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            border-radius: 5px;
+            box-shadow: 0 3px 7px rgba(0, 0, 0, 0.18);
+        }
+
+        .block-yellow { background: #f6c94c; }
+        .block-blue { background: #5bc7ed; }
+        .block-orange { background: #ff9b52; }
+        .block-purple { background: #ad91ed; }
+
+        @media (max-width: 520px) {
+            .construction-blocks { min-height: 105px; }
+            .build-block { width: 34px; height: 25px; }
+        }
+
         body.project-player-page .project-authors:has(> .project-author-card:nth-child(3):last-child) img.project-author-photo {
             object-fit: contain;
             object-position: center;
