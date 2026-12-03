@@ -1,26 +1,19 @@
-# Visualizador Scratch
+﻿# Visualizador Scratch
 
-Galeria dos projetos da Jornada Tecnológica SKA Tech Hub, de 2023 a 2026.
+Galeria de projetos da Jornada Tecnológica SKA Tech Hub, de 2023 a 2026.
 
-## Abrir
+## Visualizador offline
 
-Abra `detalhe-projeto-modelo.html` no navegador e escolha o ano e o projeto.
+Abra [a galeria offline](Visualizador_Offline/detalhe-projeto-modelo.html) no navegador. Ela executa os jogos locais exportados em HTML. Os arquivos originais disponíveis em formato Scratch ficam em [jogos_sabado](Visualizador_Offline/jogos_sabado/).
 
-## Adicionar um jogo
+Para adicionar um jogo local, exporte o projeto para HTML, salve-o em 'Visualizador_Offline/Jogos_HTML/' e ajuste o iframe da página correspondente em 'Visualizador_Offline/pagina-jogos/'.
 
-1. Converta o projeto `.sb3` para HTML usando o **TurboWarp Packager**.
-2. Salve o HTML na pasta dos jogos do ano, por exemplo `HTMLS_2026/`.
-3. Na página do grupo em `pagina-jogos/`, aponte o `src` do `<iframe>` para o arquivo, usando um caminho relativo. Exemplo:
+## Visualizador online
 
-   ```html
-   <iframe src="../HTML_2026/Nome_Da_Dupla.html"></iframe>
-   ```
+Abra [a galeria online](Visualizador_Online/index.html). Ela usa o mesmo layout, com os jogos incorporados por links públicos do Scratch. Projetos sem um link cadastrado exibem **Link pendente**.
 
-Os nomes dos arquivos precisam corresponder exatamente, incluindo espaços, acentos e maiúsculas.
+Para cadastrar um link, edite a área do jogo na página correspondente em 'Visualizador_Online/pagina-jogos/' e use o endereço de incorporação do Scratch.
 
-## Pastas principais
+    <iframe class="project-frame" src="https://scratch.mit.edu/projects/ID/embed/" title="Nome do jogo" allow="autoplay; fullscreen" allowfullscreen></iframe>
 
-- `HTML_2023/` a `HTML_2026/` e `HTMLS_2026/`: jogos exportados para HTML.
-- `pagina-jogos/`: páginas individuais de cada projeto.
-- `imagens/`: fotos e imagens da galeria.
-- `detalhe-projeto-modelo.html` e `assets/css/estilo.css`: página principal e estilos.
+O [workflow do GitHub Pages](.github/workflows/deploy-online.yml) publica 'Visualizador_Online/' nas alterações da branch configurada e também pode ser executado manualmente.

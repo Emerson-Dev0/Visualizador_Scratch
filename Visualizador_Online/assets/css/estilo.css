@@ -1,0 +1,969 @@
+        :root {
+            --primary: #0678B6;
+            --primary-light: #048DCC;
+            --primary-dark: #05588C;
+            --navy: #133756;
+            --accent: #FF8F1C;
+            --text: #FFFFFF;
+            --muted: rgba(255, 255, 255, 0.82);
+            --border: rgba(4, 141, 204, 0.55);
+            --radius: 10px;
+            --panel: #05588C;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--navy);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        .page-view {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        #view-home:checked ~ header #back-to-years {
+            display: none;
+        }
+
+        #view-2023:checked ~ header #back-to-years,
+        #view-2024:checked ~ header #back-to-years,
+        #view-2025:checked ~ header #back-to-years,
+        #view-2026:checked ~ header #back-to-years {
+            display: inline-flex;
+        }
+
+        #view-home:checked ~ main #anos {
+            display: grid;
+        }
+
+        #view-2023:checked ~ main #anos,
+        #view-2024:checked ~ main #anos,
+        #view-2025:checked ~ main #anos,
+        #view-2026:checked ~ main #anos {
+            display: none;
+        }
+
+        #view-2023:checked ~ main #ano-2023,
+        #view-2024:checked ~ main #ano-2024,
+        #view-2025:checked ~ main #ano-2025,
+        #view-2026:checked ~ main #ano-2026 {
+            display: block;
+        }
+
+        .site-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px max(24px, calc((100vw - 1200px) / 2));
+            background: var(--primary-dark);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .brand-logo {
+            display: block;
+            width: min(240px, 58vw);
+            height: auto;
+            object-fit: contain;
+        }
+
+        .back-link,
+        .student-card,
+        .year-card {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary-light);
+            border-radius: var(--radius);
+            color: var(--text);
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .back-link {
+            padding: 10px 14px;
+            background: var(--navy);
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: var(--primary);
+            border-color: var(--accent);
+        }
+
+        main {
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .year-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .year-card {
+            display: flex;
+            aspect-ratio: 1;
+            flex-direction: column;
+            gap: 10px;
+            padding: 20px;
+            border: 1px solid var(--primary-light);
+            border-radius: 8px;
+            background: var(--panel);
+            cursor: pointer;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .year-number {
+            color: var(--text);
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .year-description {
+            color: var(--muted);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .year-art {
+            display: grid;
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            place-items: center;
+            padding: 10px;
+            border: 1px dashed var(--primary-light);
+            border-radius: 5px;
+            background: var(--navy);
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .year-art-photo {
+            padding: 0;
+            border: 0;
+            object-fit: cover;
+        }
+
+        .year-card:hover {
+            background: var(--primary-light);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        #view-2023:focus-visible ~ main label[for="view-2023"],
+        #view-2024:focus-visible ~ main label[for="view-2024"],
+        #view-2025:focus-visible ~ main label[for="view-2025"],
+        #view-2026:focus-visible ~ main label[for="view-2026"] {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .year-section {
+            display: none;
+            width: 100%;
+            scroll-margin-top: 104px;
+            margin-top: 0;
+        }
+
+        .year-title {
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            font-size: 26px;
+        }
+
+        .class-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .class-section {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--primary-dark);
+            box-shadow: 0 4px 14px rgba(19, 55, 86, 0.24);
+        }
+
+        .class-title {
+            margin: 0 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 170px));
+            justify-content: center;
+            align-content: start;
+            gap: 12px;
+        }
+
+        .student-card {
+            display: flex;
+            aspect-ratio: 1;
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 10px;
+            background: var(--primary);
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+            box-shadow: 0 3px 10px rgba(19, 55, 86, 0.2);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .student-card::before {
+            display: grid;
+            width: 100%;
+            min-height: 0;
+            flex: 0 0 auto;
+            aspect-ratio: 16 / 10;
+            place-items: center;
+            border: 1px dashed var(--primary-light);
+            border-radius: 8px;
+            background: var(--navy);
+            color: var(--muted);
+            content: "Foto do projeto";
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .student-card:hover,
+        .student-card:focus-visible {
+            background: var(--primary-light);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .back-link:focus-visible,
+        .student-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .empty-state {
+            margin: 0;
+            padding: 12px 14px;
+            border: 1px dashed var(--primary-light);
+            border-radius: var(--radius);
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 16px 24px;
+            border-top: 3px solid var(--primary);
+            color: var(--muted);
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 760px) {
+            .site-header {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px 16px;
+            }
+
+            main {
+                padding: 22px 16px;
+            }
+
+            .year-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .class-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .student-grid {
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 170px));
+            }
+        }
+
+        @media (max-width: 520px) {
+            .year-grid {
+                grid-template-columns: 1fr;
+                width: min(100%, 460px);
+            }
+
+            .class-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+        /* Layout refinado para o catálogo de projetos e turmas */
+        :root {
+            --panel: #05588C;
+            --border: rgba(112, 190, 224, 0.24);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 52%, var(--navy) 100%);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 16px max(24px, calc((100vw - 1240px) / 2));
+            background: var(--primary-light);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+        }
+
+        main {
+            width: min(100%, 1280px);
+            padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 36px);
+        }
+
+        .page-intro {
+            width: min(100%, 760px);
+            margin: 0 auto 36px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--primary-light);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .page-intro h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 52px);
+            letter-spacing: -0.04em;
+        }
+
+        .page-intro > p:last-child {
+            max-width: 560px;
+            margin: 12px auto 0;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        #view-2023:checked ~ main .page-intro,
+        #view-2024:checked ~ main .page-intro,
+        #view-2025:checked ~ main .page-intro,
+        #view-2026:checked ~ main .page-intro {
+            display: none;
+        }
+
+        .year-section { max-width: 1180px; margin: 0 auto; }
+        .year-section > .eyebrow { margin-bottom: 6px; }
+
+        .year-title {
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: clamp(28px, 4vw, 36px);
+            letter-spacing: -0.03em;
+        }
+
+        .class-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .class-section {
+            padding: 18px;
+            border-color: var(--border);
+            border-radius: 18px;
+            background: linear-gradient(160deg, rgba(11, 66, 104, 0.94), rgba(7, 43, 72, 0.98));
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.17);
+        }
+
+        .class-title {
+            min-height: 40px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 18px;
+        }
+
+        .student-grid {
+            grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+            justify-content: stretch;
+            gap: 12px;
+        }
+
+        .student-card {
+            min-height: 0;
+            aspect-ratio: auto;
+            justify-content: flex-start;
+            padding: 9px;
+            border-color: rgba(143, 220, 255, 0.22);
+            border-radius: 14px;
+            background: rgba(8, 51, 83, 0.88);
+            font-size: 13px;
+        }
+
+        .student-card::before {
+            min-height: 86px;
+            aspect-ratio: 16 / 9;
+            border: 0;
+            border-radius: 9px;
+            background: linear-gradient(135deg, rgba(4, 141, 204, 0.22), rgba(19, 55, 86, 0.82));
+            color: rgba(255, 255, 255, 0.68);
+        }
+
+        .student-card:hover,
+        .student-card:focus-visible {
+            background: var(--primary);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .empty-state { border-color: rgba(143, 220, 255, 0.28); }
+
+        /* Cada ano usa a mesma organização de turmas e cartões de projetos. */
+        .year-section .class-list {
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+            gap: 14px;
+        }
+
+        .year-section .class-section {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+            gap: 12px 16px;
+            padding: 16px;
+            border: 1px solid var(--primary-light);
+            border-radius: 16px;
+            background: var(--primary-dark);
+            box-shadow: 0 5px 18px rgba(19, 55, 86, 0.28);
+        }
+
+        .year-section .class-title {
+            min-height: 0;
+            grid-column: 1 / -1;
+            margin: 0 0 14px;
+            padding: 11px 10px;
+            border: 0;
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            background: var(--primary-light);
+            font-size: 15px;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .year-section .student-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-column: 1 / -1;
+            align-content: start;
+            gap: 14px;
+        }
+
+        .year-section .student-card {
+            width: auto;
+            min-width: 0;
+            flex: initial;
+            aspect-ratio: auto;
+            min-height: 60px;
+            justify-content: center;
+            gap: 4px;
+            padding: 10px 12px;
+            border: 1px solid rgba(4, 141, 204, 0.55);
+            border-radius: 8px;
+            background: var(--accent);
+            box-shadow: none;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.35;
+        }
+
+        .year-section .student-card::before {
+            display: grid;
+            width: 100%;
+            min-height: 56px;
+            flex: 0 0 auto;
+            aspect-ratio: 16 / 9;
+            place-items: center;
+            border: 1px dashed var(--primary-light);
+            border-radius: 6px;
+            background: var(--navy);
+            color: var(--muted);
+            content: "Foto do projeto";
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .year-section .student-card.has-cover::before { display: none; }
+        .year-section .student-card .project-cover { display: block; width: 100%; height: 100px; flex: 0 0 100px; border-radius: 6px; object-fit: cover; }
+        .year-section .student-card.best-project-card {
+            position: relative;
+            height: 150px;
+            min-height: 150px;
+            margin-bottom: 30px;
+            overflow: visible;
+            gap: 6px;
+            padding: 8px 10px;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--accent), var(--accent)) padding-box, linear-gradient(125deg, #fff8d6, #d8b84e, #fffdf0, #ff8f1c, #ffe89a) border-box;
+            box-shadow: 0 0 6px rgba(255, 239, 177, 0.78), 0 0 17px rgba(255, 143, 28, 0.38), inset 0 0 12px rgba(255, 248, 214, 0.2);
+        }
+        .year-section .student-card.best-project-card .project-cover { height: 82px; flex-basis: 82px; }
+        .best-project-badge { position: absolute; z-index: 2; top: calc(100% - 2px); right: -1px; left: -1px; display: block; padding: 5px; border: 1px solid rgba(255, 248, 214, 0.95); border-top: 0; border-radius: 0 0 8px 8px; background: linear-gradient(105deg, #fff5c8, #d8b84e 35%, #fffdf0 52%, #ffb253 75%, #e3bd55); box-shadow: 0 0 7px rgba(255, 245, 200, 0.6), 0 3px 8px rgba(255, 143, 28, 0.3), inset 0 0 4px rgba(255, 255, 255, 0.5); color: #182f42; font-size: clamp(7px, 0.72vw, 9px); font-weight: 800; letter-spacing: 0.035em; line-height: 1.2; text-align: center; white-space: nowrap; }
+
+        .year-section .empty-state {
+            grid-column: 1 / -1;
+            padding: 8px 10px;
+            border: 1px dashed var(--primary-light);
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+
+        /* Carrossel de turmas: navegação lateral e conteúdo centralizado. */
+        .site-header { padding-top: 8px; padding-bottom: 8px; }
+        .brand-logo { width: min(205px, 52vw); }
+        main { padding-top: 22px; }
+        .year-section { max-width: 1080px; }
+        .year-section .year-title { margin-bottom: 14px; font-size: clamp(25px, 3.4vw, 32px); }
+        .year-section .class-section {
+            display: grid;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            height: 430px;
+            min-height: 430px;
+            margin: 0 auto;
+            grid-template-rows: auto minmax(0, 1fr);
+            box-sizing: border-box;
+        }
+        .year-section .student-grid { width: 100%; min-width: 0; min-height: 0; overflow-y: auto; align-content: start; }
+
+        @media (max-width: 760px) {
+            .class-list { grid-template-columns: 1fr; }
+            .site-header { padding: 8px 16px; }
+            .brand-logo { width: min(180px, 52vw); }
+            .year-section .class-list { grid-template-columns: 1fr; }
+            .year-section .class-section { grid-template-columns: 1fr; }
+            .year-section .class-section { height: min(68vh, 620px); min-height: 400px; }
+            .year-section .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .year-section .class-title,
+            .year-section .student-grid,
+            .year-section .empty-state { grid-column: 1; }
+        }
+
+        @media (max-width: 520px) {
+            .page-intro { margin-bottom: 26px; }
+            .class-section { padding: 14px; }
+            .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .year-section .class-list { grid-template-columns: 1fr; }
+            .year-section .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 900px) and (min-height: 760px) {
+            main { padding: 12px 24px; }
+
+            .year-section > .eyebrow { margin-bottom: 2px; }
+
+            .year-title {
+                margin-bottom: 10px;
+                padding-bottom: 8px;
+                font-size: 26px;
+            }
+
+            .year-section .class-list { gap: 9px; }
+
+            .year-section .class-section {
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+
+            .year-section .class-title {
+                margin-bottom: 8px;
+                padding: 7px 10px;
+                font-size: 14px;
+            }
+
+            .year-section .student-grid { gap: 14px; }
+
+            .year-section .student-card {
+                min-height: 52px;
+                padding: 8px 10px;
+                font-size: 11px;
+            }
+
+            .year-section .student-card::before {
+                min-height: 48px;
+                aspect-ratio: 16 / 9;
+            }
+
+            footer { padding: 8px 20px; }
+        }
+
+        .year-section .student-card.project-card { cursor: pointer; font: inherit; font-weight: 700; }
+
+        /* Página de jogo: reserva a tela para o player e a coluna de desenvolvedores. */
+        body.project-player-page { display: grid; width: 100vw; height: 100vh; min-height: 0; grid-template-rows: 74px minmax(0, 1fr); overflow: hidden; }
+        .project-player-header { display: flex; min-height: 74px; align-items: center; gap: 20px; padding: 10px 22px; background: var(--primary-light); border-bottom: 4px solid var(--accent); }
+        .project-player-header h1 { min-width: 0; margin: 0; overflow: hidden; font-size: clamp(20px, 2.6vw, 32px); text-overflow: ellipsis; white-space: nowrap; }
+        .project-player-main { display: flex; flex-direction: row; align-items: stretch; width: 100vw; height: auto; min-width: 0; min-height: 0; align-self: stretch; flex: none; gap: 12px; margin: 0; padding: 10px 12px; }
+        .project-stage-panel,
+        .project-authors-panel { min-width: 0; min-height: 0; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--primary-dark); }
+        .project-stage-panel { display: flex; width: auto; min-width: 0; flex: 1 1 0; padding: 8px; }
+        .project-authors-panel { width: 260px; flex: 0 0 260px; overflow-y: auto; }
+        /* A classe project-frame também está nos iframes estáticos de pagina-jogos/. */
+        .project-frame { display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; flex: 1 1 auto; border: 0; border-radius: 8px; background: #071d30; }
+        .game-placeholder { display: flex; width: 100%; min-width: 0; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; border: 2px dashed var(--primary-light); border-radius: 10px; background: var(--navy); color: var(--muted); text-align: center; }
+        .game-placeholder strong { color: var(--text); font-size: clamp(22px, 3vw, 36px); }
+        .game-placeholder span { font-size: 16px; line-height: 1.5; }
+        .project-authors-panel h2 { margin: 0 0 12px; font-size: 20px; }
+        .project-authors { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; }
+        .project-author-card { min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: rgba(7, 43, 72, .78); text-align: center; }
+        .project-author-photo { display: grid; width: 100%; aspect-ratio: 4 / 3; place-items: center; border: 1px dashed var(--primary-light); border-radius: 6px; background: var(--navy); color: var(--muted); font-size: 12px; }
+        img.project-author-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border: 0; background: var(--navy); object-fit: contain; object-position: center; }
+        img.project-author-photo.portrait-photo { width: 100%; height: 300px; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; }
+        .project-author-card h3 { margin: 8px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+
+        @media (max-width: 760px) {
+            body.project-player-page { height: 100vh; grid-template-rows: 62px minmax(0, 1fr); }
+            .project-player-header { min-height: 62px; gap: 10px; padding: 8px 12px; }
+            .project-player-header .back-link { min-height: 38px; padding: 8px 10px; font-size: 13px; }
+            .project-player-main { width: 100vw; flex-direction: column; gap: 10px; padding: 10px; }
+            .project-stage-panel { min-height: 0; flex: 1 1 auto; }
+            .project-authors-panel { width: 100%; flex: 0 0 auto; max-height: 34vh; padding: 8px; }
+            .project-authors-panel h2 { display: none; }
+            .project-authors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .project-author-card { min-width: 0; padding: 6px; }
+            .project-player-page img.project-author-photo { max-height: 150px; }
+            .project-player-page img.project-author-photo.portrait-photo { width: 150px; height: 200px; max-height: none; margin-inline: auto; object-fit: cover; }
+        }
+
+        /* Abre uma turma por hash para que páginas de jogo possam voltar sem JavaScript. */
+        main:has(.year-section:target) #anos { display: none !important; }
+        main:has(.year-section:target) .page-intro { display: none; }
+        .year-section:target { display: block; }
+        body:has(.year-section:target) #back-to-years { display: inline-flex !important; }
+
+
+        /* Turmas em grade: sem navegação por setas ou seletor. */
+        .year-section .class-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+        .year-section .class-section { display: grid; width: auto; height: auto; min-height: 0; margin: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+        .year-section .student-grid { display: grid; width: 100%; min-width: 0; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; align-content: start; }
+        .year-section .student-card { height: 176px; min-height: 176px; justify-content: flex-start; gap: 8px; padding: 10px; }
+        .year-section .student-card::before { height: 100px; min-height: 100px; flex-basis: 100px; aspect-ratio: auto; }
+
+        /* Todos os desenvolvedores cabem na lateral; as fotos dividem o espaÃ§o disponÃ­vel. */
+        body.project-player-page { height: 100vh; height: 100dvh; grid-template-rows: 74px minmax(0, 1fr); }
+        .project-player-main { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+        .project-stage-panel { min-height: 0; }
+        .project-authors-panel { display: flex; width: clamp(220px, 27vw, 340px); min-height: 0; flex: 0 0 clamp(220px, 27vw, 340px); flex-direction: column; overflow: hidden; }
+        .project-authors-panel h2 { flex: 0 0 auto; }
+        .project-authors { display: grid; min-height: 0; flex: 1 1 auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 8px; overflow: hidden; }
+        .project-authors:has(> .project-author-card:nth-child(2):last-child) { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+        .project-authors:has(> .project-author-card:nth-child(3):last-child) { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+        .project-authors:has(> .project-author-card:nth-child(n+4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(0, 1fr); }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-authors-panel { width: clamp(320px, 34vw, 440px); flex-basis: clamp(320px, 34vw, 440px); }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-card { display: flex; width: 100%; max-width: 440px; height: auto; flex-direction: column; align-items: stretch; align-self: center; gap: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--primary); text-align: center; }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-photo { display: grid; width: 100%; min-height: 0; flex: 0 0 auto; aspect-ratio: 1 / 1; place-items: center; border: 1px dashed var(--primary-light); border-radius: 8px; background: var(--navy); color: var(--muted); font-size: 14px; }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-photo img { width: 100%; height: 100%; border-radius: inherit; object-fit: contain; }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-card h3 { margin: 4px 0 0; color: var(--text); font-size: 18px; }
+        body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-names { margin: 0 0 4px; color: var(--muted); font-size: 16px; line-height: 1.4; }
+        img.project-group-photo { display: block; object-fit: cover; }
+        .project-author-card { display: grid; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; padding: 6px; overflow: hidden; }
+        .project-author-card h3 { margin: 0; font-size: clamp(11px, 1vw, 14px); line-height: 1.2; }
+        .project-author-photo { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; }
+        .project-player-page img.project-author-photo,
+        .project-player-page img.project-author-photo.portrait-photo { width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; aspect-ratio: auto; object-fit: cover; }
+
+        @media (max-width: 760px) {
+            .year-section .class-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .year-section .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .project-player-main { flex-direction: column; overflow: hidden; }
+            .project-stage-panel { min-height: 0; flex: 1 1 auto; }
+            .project-authors-panel { width: 100%; max-height: 30vh; flex: 0 0 30vh; }
+            .project-authors-panel h2 { display: none; }
+            .project-authors { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-template-rows: minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+            .project-authors:has(> .project-author-card:nth-child(2):last-child),
+            .project-authors:has(> .project-author-card:nth-child(3):last-child),
+            .project-authors:has(> .project-author-card:nth-child(n+4)) { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); grid-template-rows: minmax(0, 1fr); }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-authors-panel { width: 100%; max-height: 42vh; flex-basis: 42vh; overflow-y: auto; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-card { width: min(100%, 38vh); max-width: 400px; margin: 0 auto; gap: 8px; padding: 8px; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-photo { width: 100%; min-height: 0; max-height: none; flex: 0 0 auto; aspect-ratio: 1 / 1; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-card h3 { margin-top: 0; font-size: 14px; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-names { font-size: 13px; }
+            .project-author-card { padding: 4px; }
+            .project-author-card h3 { font-size: 11px; }
+        }
+        @media (max-width: 520px) {
+            .year-section .class-list { grid-template-columns: 1fr; }
+            .year-section .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .project-authors-panel { max-height: 25vh; flex-basis: 25vh; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-authors-panel { max-height: 42vh; flex-basis: 42vh; }
+            body:has(.project-player-header .back-link[href*="ano-2023"], .project-player-header .back-link[href*="ano-2024"], .project-player-header .back-link[href*="ano-2026"]) .project-group-card { width: min(100%, 36vh); }
+            .project-authors { grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); }
+            .project-authors:has(> .project-author-card:nth-child(2):last-child),
+            .project-authors:has(> .project-author-card:nth-child(3):last-child),
+            .project-authors:has(> .project-author-card:nth-child(n+4)) { grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); }
+        }
+
+        .year-card-coming {
+            position: relative;
+            overflow: hidden;
+            border-color: rgba(91, 205, 238, 0.62);
+            background: linear-gradient(150deg, #075080, #06446d 58%, #073957);
+            box-shadow: 0 10px 28px rgba(7, 22, 47, 0.3);
+        }
+
+        .year-card-coming:hover {
+            border-color: #72ddf5;
+            background: linear-gradient(150deg, #09608f, #07517d 58%, #084667);
+            box-shadow: 0 14px 30px rgba(14, 165, 233, 0.22);
+        }
+
+        .year-card-coming .year-number {
+            color: #e4f8ff;
+        }
+
+        .year-card-coming .year-description {
+            color: #c8efff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+        }
+
+        .year-art-coming {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            gap: 8px;
+            border: 1px solid rgba(165, 230, 250, 0.38);
+            border-radius: 10px;
+            background: linear-gradient(160deg, #0b6393, #08476f 58%, #073858);
+        }
+
+        .year-art-coming::before {
+            position: absolute;
+            z-index: -1;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            content: "";
+            background: rgba(255, 210, 83, 0.22);
+        }
+
+        .project-player-page:has(.project-player-header .back-link[href*="ano-2026"]) .project-group-photo-coming {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid rgba(165, 230, 250, 0.38);
+            background: linear-gradient(160deg, #0b6393, #08476f 58%, #073858);
+            isolation: isolate;
+        }
+
+        .project-player-page:has(.project-player-header .back-link[href*="ano-2026"]) .project-group-photo-coming::before {
+            position: absolute;
+            z-index: -1;
+            top: 18px;
+            right: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 210, 83, 0.22);
+            content: "";
+        }
+
+        .coming-kicker,
+        .coming-caption {
+            z-index: 1;
+            color: #d9f5ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .construction-blocks {
+            z-index: 1;
+            display: flex;
+            min-height: 132px;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 4px;
+            padding-bottom: 4px;
+        }
+
+        .block-row {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .build-block {
+            width: 42px;
+            height: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            border-radius: 5px;
+            box-shadow: 0 3px 7px rgba(0, 0, 0, 0.18);
+        }
+
+        .block-yellow { background: #f6c94c; }
+        .block-blue { background: #5bc7ed; }
+        .block-orange { background: #ff9b52; }
+        .block-purple { background: #ad91ed; }
+
+        @media (max-width: 520px) {
+            .construction-blocks { min-height: 105px; }
+            .build-block { width: 34px; height: 25px; }
+        }
+
+        body.project-player-page .project-authors:has(> .project-author-card:nth-child(3):last-child) img.project-author-photo {
+            object-fit: contain;
+            object-position: center;
+            background: var(--navy);
+        }
+
+        body:has(#view-2023:checked) {
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+        body:has(#view-2023:checked) .site-header { flex: 0 0 auto; }
+        body:has(#view-2023:checked) main {
+            min-height: 0;
+            overflow: hidden;
+            padding: 8px 20px;
+        }
+        body:has(#view-2023:checked) footer { display: none; }
+        body:has(#view-2023:checked) #ano-2023 {
+            display: flex;
+            height: 100%;
+            min-height: 0;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        body:has(#view-2023:checked) #ano-2023 .year-title {
+            flex: 0 0 auto;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            font-size: clamp(20px, 2vw, 28px);
+        }
+        body:has(#view-2023:checked) #ano-2023 .class-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            align-items: stretch;
+            gap: 10px;
+        }
+        body:has(#view-2023:checked) #ano-2023 .class-section {
+            display: flex;
+            height: 100%;
+            min-height: 0;
+            flex-direction: column;
+            gap: 5px;
+            padding: 7px;
+            overflow: hidden;
+        }
+        body:has(#view-2023:checked) #ano-2023 .class-title {
+            flex: 0 0 auto;
+            margin: 0;
+            padding: 6px 4px;
+            font-size: clamp(10px, .85vw, 13px);
+            line-height: 1.2;
+        }
+        body:has(#view-2023:checked) #ano-2023 .student-grid {
+            display: grid;
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: repeat(5, minmax(0, 1fr));
+            align-content: stretch;
+            justify-content: stretch;
+            gap: 5px;
+            overflow: hidden;
+        }
+        body:has(#view-2023:checked) #ano-2023 .student-card {
+            height: auto;
+            min-height: 0;
+            aspect-ratio: auto;
+            gap: 3px;
+            padding: 4px;
+            font-size: clamp(9px, .8vw, 12px);
+            line-height: 1.1;
+        }
+        body:has(#view-2023:checked) #ano-2023 .student-card::before,
+        body:has(#view-2023:checked) #ano-2023 .student-card .project-cover {
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            flex: 1 1 auto;
+            aspect-ratio: 16 / 10;
+        }
+        body:has(#view-2023:checked) #ano-2023 .student-card .project-cover { object-fit: cover; }
+
+        @media (max-width: 760px) {
+            body:has(#view-2023:checked) #ano-2023 .class-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            body:has(#view-2023:checked) #ano-2023 .class-list { grid-template-columns: 1fr; }
+        }
