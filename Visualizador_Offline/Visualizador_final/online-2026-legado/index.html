@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Jogos 2026 | SKA TECHhub</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="projetos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="SKA TECHhub — Jogos 2026">
+      <span class="brand-mark">SKA</span>
+      <span>TECHhub <small>Jornada Tecnológica · 2026</small></span>
+    </a>
+    <span class="mode-pill">Versão online</span>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">JOGOS DOS ALUNOS</p>
+      <h1>Escolha um jogo</h1>
+      <p>Os projetos abrem dentro do visualizador. Use “Abrir no Scratch” para jogar em uma nova aba.</p>
+    </section>
+    <div id="turmas" class="turmas" aria-live="polite"></div>
+    <p class="footnote">Os jogos são hospedados no Scratch. Se algum projeto não carregar no quadro, abra-o diretamente no Scratch.</p>
+  </main>
+  <dialog id="jogador" aria-labelledby="titulo-jogo">
+    <div class="player-header">
+      <div>
+        <p class="eyebrow">PROJETO 2026</p>
+        <h2 id="titulo-jogo"></h2>
+        <p id="alunos-jogo" class="player-authors"></p>
+      </div>
+      <button id="fechar-jogo" class="close-button" type="button" aria-label="Fechar jogo">Fechar</button>
+    </div>
+    <div class="frame-wrap"><iframe id="frame-jogo" title="Jogo Scratch" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe></div>
+    <div class="player-footer">
+      <span>O Scratch pode levar alguns segundos para carregar.</span>
+      <a id="abrir-scratch" class="external-link" href="#" target="_blank" rel="noopener noreferrer">Abrir no Scratch ↗</a>
+    </div>
+  </dialog>
+</body>
+</html>

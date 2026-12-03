@@ -1,0 +1,38 @@
+name: Publicar visualizador online
+
+on:
+  push:
+    branches:
+      - "versão_online"
+    paths:
+      - "Visualizador_Online/**"
+      - ".github/workflows/deploy-online.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v6
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Enviar somente a versão online
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: Visualizador_Online
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
